@@ -7,8 +7,8 @@ El proyecto está implementado en **VHDL** dentro de **Xilinx Vivado**, dividido
 - **`TOP.vhd`:** entidad principal de nivel superior (VHDL estructural). Instancia y conecta todos los componentes mediante señales internas (`signal`) y sentencias `port map`, e implementa la lógica de selección del color complementario para `LED17`.
 - **`input_cond.vhd`:** módulo de acondicionamiento de entradas (instanciado 3 veces, uno por cada pulsador). Incorpora una cadena de sincronización de 2 biestables, un filtro antirrebote (*debouncer*) de ~20 ms y un detector de flanco de subida para generar un pulso limpio de 1 ciclo de reloj por pulsación.
 - **`fsm_control.vhd`:** máquina de estados finitos de **Moore** que controla qué canal RGB está habilitado para ser modificado.
-- **`color_counter.vhd`:** contador síncrono reversible de 4 bits con saturación (`0` a `15`) y entrada de habilitación `enable` (instanciado 3 veces, uno por cada canal R, G y B).
-- **`pwm_gen.vhd`:** modulador PWM parametrizable con prescaler interno (~1 kHz) y comparador de ciclo de trabajo (instanciado 3 veces, uno por canal).
+- **`RGB.vhd`:** contador síncrono reversible de 4 bits con saturación (`0` a `15`) y entrada de habilitación `enable` (instanciado 3 veces, uno por cada canal R, G y B).
+- **`PWM.vhd`:** modulador PWM parametrizable con divisor de frecuencia interno (~1 kHz), contador de pulsos y comparador de ciclo de trabajo (instanciado 3 veces, uno por canal).
 - **`display_7seg.vhd`:** controlador de multiplexación de ánodos a ~1 kHz y decodificador hexadecimal de 4 bits a 7 segmentos para visualizar el canal activo y los niveles R, G y B.
 
 ## Flujo de la máquina de estados (Moore)
