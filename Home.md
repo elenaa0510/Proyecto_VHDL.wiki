@@ -14,7 +14,7 @@ El usuario puede controlar de forma independiente el ciclo de trabajo PWM (16 ni
   - Estructura del repositorio Git (`src/`, `sim/`, `constraints/`, `docs/`) y reparto cruzado de roles (Arquitectura, Programación y QA).
   - Tabla de estados y transiciones de la máquina de estados de Moore (`S_RED`, `S_GREEN`, `S_BLUE`).
 - **En curso:**
-  - Programación en VHDL de los componentes individuales (`input_cond`, `fsm_control`, `color_counter`, `pwm_gen`, `display_7seg`) y sus respectivos bancos de pruebas (`*_tb.vhd`).
+  - Programación en VHDL de los componentes individuales (`input_cond`, `fsm_control`, `RGB`, `PWM`, `display_7seg`) y sus respectivos bancos de pruebas (`*_tb.vhd`).
 - **Funcionalidades futuras / opcionales:**
   - Aceleración automática del incremento/decremento de brillo al mantener pulsado un botón de forma prolongada.
   - Tabla de búsqueda (LUT) de corrección gamma para adaptar el ciclo de trabajo a la respuesta no lineal del ojo humano.
@@ -27,7 +27,7 @@ Siguiendo la normativa de la asignatura, las tres integrantes participan en los 
 | :--- | :--- | :--- | :--- |
 | **Silvia** | Arquitecta del Sistema e Integradora | `TOP.vhd` (estructural), `display_7seg.vhd` y fichero de restricciones (`.xdc`). | `TOP_tb.vhd` y `display_7seg_tb.vhd`. |
 | **Elena** | Programadora de Control y Entradas | `input_cond.vhd` (sincronizador y antirrebote) y `fsm_control.vhd` (FSM de Moore). | `color_counter_tb.vhd` y `pwm_gen_tb.vhd`. |
-| **Sofía** | Responsable de QA y Ruta de Datos | `color_counter.vhd` (contadores R, G, B) y `pwm_gen.vhd` (modulador PWM). | `input_cond_tb.vhd` y `fsm_control_tb.vhd`. |
+| **Sofía** | Responsable de QA y Ruta de Datos | `RGB.vhd` (contadores R, G, B) y `PWM.vhd` (modulador PWM). | `input_cond_tb.vhd` y `fsm_control_tb.vhd`. |
 
 ## Páginas de la Wiki
 
